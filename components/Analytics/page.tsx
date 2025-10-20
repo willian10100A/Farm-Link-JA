@@ -17,18 +17,18 @@ export default function YieldPredictor(){
         const data = await response.json();
         if(data.predicted_yield_kg){
             setPredictedYield(data.predicted_yield_kg)
-        }
+        } 
     };
     return(
+        <div style = {{padding: 40}}>
+        <h1> farming AI Prediction </h1>
         <form onSubmit={handleSubmit}>
             <input type="number" placeholder= "Temperature (C)" value = {temperature} onChange={(e) => setTemperature(e.target.value)}/>
             <input type="number" placeholder= "Rainfall (mm)" value = {rainfall} onChange={(e) => setRainfall(e.target.value)}/>
             <input type="number" placeholder= "Sunshine (hours)" value = {sunshine} onChange={(e) => setSunshine(e.target.value)}/>
             <button type="submit">Predict Yield</button>
-            {/* {predictedYield !== null &&
-            (
-                //<p>Predicted Yield: {predictedYield.toFixed(2)} kg</p>
-            )} */}
-        </form>
-          )
+           </form>
+            {predictedYield && <h2>Prediction: {predictedYield} </h2>} 
+            </div>
+          );
         }
